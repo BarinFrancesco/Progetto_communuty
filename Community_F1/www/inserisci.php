@@ -1,7 +1,11 @@
 <?php
 require_once 'db.php';
 
+// Recupera le scuderie dal DB
+$scuderie = $pdo->query("SELECT * FROM scuderie ORDER BY nome ASC")->fetchAll(PDO::FETCH_ASSOC);//query che seleziona tutte le scuderie e le passa all'elenco
+
 $messaggio = '';
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome = trim($_POST['nome'] ?? '');
@@ -74,7 +78,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <br>
         <div>
             <label for="scuderia">Scuderia:</label><br>
-            <input type="text" id="scuderia" name="scuderia" required>
+                <select id="scuderia" name="scuderia" required>
+                    <option value="">-- Seleziona scuderia --</option>
+                    <?php foreach ($scuderie as $s): ?>
+                        <option value="<?php echo htmlspecialchars($s['nome']); ?>">
+                            <?php echo htmlspecialchars($s['nome']); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
         </div>
         <br>
         <button type="submit">Salva Pilota</button>

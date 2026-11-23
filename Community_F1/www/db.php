@@ -1,9 +1,8 @@
 <?php
-$host = 'localhost';
-$dbname = 'f1_community';
-$username = 'root'; // Inserisci il tuo utente MySQL
-$password = '';     // Inserisci la tua password MySQL
-
+$host     = getenv('DB_HOST')     ?: 'db';
+$dbname   = getenv('DB_NAME')     ?: 'communityDB';
+$username = getenv('DB_USER')     ?: 'utente';
+$password = getenv('DB_PASSWORD') ?: 'esempio_password';
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
