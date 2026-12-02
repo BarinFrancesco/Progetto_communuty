@@ -1,9 +1,11 @@
 <?php
+session_start();
 require_once 'db.php';
+require_once 'Pilota.php';
 
 // Recupera tutti i piloti in ordine alfabetico per cognome
 $stmt = $pdo->query("SELECT * FROM piloti ORDER BY cognome ASC");
-$piloti = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$piloti = array_map(fn($row) => new Pilota($row), $stmt->fetchAll(PDO::FETCH_ASSOC)); //prende ogni riga del fetch e la trasforma in un oggetto
 ?>
 
 <!DOCTYPE html>
@@ -32,14 +34,14 @@ $piloti = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </thead>
             <tbody>
                 <?php foreach ($piloti as $pilota): ?>
-                    <tr>
-                        <td><?php echo htmlspecialchars($pilota['id']); ?></td>
-                        <td><?php echo htmlspecialchars($pilota['nome']); ?></td>
-                        <td><?php echo htmlspecialchars($pilota['cognome']); ?></td>
-                        <td><?php echo htmlspecialchars($pilota['nazionalita']); ?></td>
-                        <td><?php echo htmlspecialchars($pilota['anno_nascita']); ?></td>
-                        <td><?php echo htmlspecialchars($pilota['scuderia']); ?></td>
-                    </tr>
+                     <tr>
+                        <td><?php echo $pilota->id; ?></td>
+                        <td><?php echo htmlspecialchars($pilota->nome); ?></td>
+                        <td><?php echo htmlspecialchars($pilota->cognome); ?></td>
+                        <td><?php echo htmlspecialchars($pilota->nazionalita); ?></td>
+                        <td><?php echo $pilota->anno_nascita; ?></td>
+                        <td><?php echo htmlspecialchars($pilota->scuderia); ?></td>
+                     </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>

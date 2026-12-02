@@ -1,4 +1,10 @@
 <?php
+session_start();
+if (!isset($_SESSION['utente'])) {
+    header('Location: login.php');
+    exit;
+}
+
 require_once 'db.php';
 
 // Recupera le scuderie dal DB
@@ -50,7 +56,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include 'navbar.php'; ?>
 
     <h1>Inserisci un nuovo pilota</h1>
-
+    <a href="elimina.php">
+        <button type="button">Gestisci / Elimina Piloti</button>
+    </a>
     <?php if ($messaggio): ?>
         <p style="color: red;"><?php echo htmlspecialchars($messaggio); ?></p>
     <?php endif; ?>
